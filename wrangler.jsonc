@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "my-lake",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // The lake's own address once it's up, https and no slash at the end: links it gives and pictures it takes go by it. `npm run name` sets it, here and wherever else the lake says where it is.
+  "vars": { "ORIGIN": "https://your-lake.example" },
+  // Up at my-lake.YOURNAME.workers.dev. With a domain of yours on Cloudflare: "routes": [{ "pattern": "your-lake.example", "custom_domain": true }], and false here.
+  "workers_dev": true,
+  // Errors and what the lake logs itself; not requests, whose addresses can hold what somebody said.
+  "observability": { "enabled": true, "logs": { "enabled": true, "invocation_logs": false } },
+  // The page. `npm run build` puts web/ and shared/ together in dist/.
+  "assets": { "directory": "./dist", "binding": "ASSETS", "html_handling": "none", "not_found_handling": "none", "run_worker_first": ["/", "/index.html"] },
+  // The lake: one object, with its own database.
+  "durable_objects": { "bindings": [{ "name": "LAKE", "class_name": "Lake" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Lake"] }],
+  // Reads words before they're said or kept (src/check.js), answers for Reeve (src/rep/voice.js), and reads a line in another language (src/tongues.js).
+  "ai": { "binding": "AI", "remote": true },
+  // Draws photographs with the lake's own page (src/photos.js), and what agents see (src/sight.js); and where the photographs are kept.
+  "browser": { "binding": "BROWSER" },
+  "r2_buckets": [{ "binding": "PICTURES", "bucket_name": "my-lake-pictures" }]
+  // Secrets: KEEPER_KEY, twenty characters or more, opens /keeper (`npm run up` makes one the first time). OPENROUTER_API_KEY, if you want one, gives Reeve better voices.
+}

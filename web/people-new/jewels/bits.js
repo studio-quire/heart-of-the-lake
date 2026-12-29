@@ -1,0 +1,2 @@
+// Where more painted pieces are on parts/bits.webp, as hand.bin's `box` has the first of them.
+export const BITS = {"plum": [0.26758, 1.27085, 0.47656, 1.44361], "wreath": [0.48242, 1.25621, 0.625, 1.49632], "camellia": [0.63281, 1.25621, 0.8125, 1.49339], "jasmine": [0.81836, 1.25621, 0.99023, 1.49486], "lotus": [0.49609, 0.77598, 0.67383, 0.92239], "jade": [0.625, 0.34553, 0.74805, 0.50219], "drop": [0.88379, 0.31332, 0.96582, 0.9751]};

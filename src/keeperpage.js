@@ -1,0 +1,20 @@
+// The keeper's page, /keeper: whatever Keeper.view gives, in tables, with a button for each thing that can be done. (Claude Opus 5.6)
+import { esc } from "./pages.js"; import { WAYS } from "../shared/people.js"; import { REACH } from "../shared/figures.js";
+
+const css = `<style>body { font: 15px/1.45 system-ui, sans-serif; max-width: 1100px; margin: 2em auto; padding: 0 1em; } table { border-collapse: collapse; width: 100%; } td { border-top: 1px solid #ccc; padding: .4em .8em .4em 0; vertical-align: top; } form { display: inline; } small { color: #666; } .on { background: #fc9; } h2 { font-size: 1.05em; margin: 2em 0 .4em; }</style>`;
+const frame = body => `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Looking after the lake</title>${css}<h1>Looking after the lake</h1>${body}`;
+const button = (what, label, id = "", inside = "", cls = "") => `<form method="post"><input type="hidden" name="do" value="${what}"><input type="hidden" name="id" value="${esc(id)}">${inside}<button class="${cls}">${esc(label)}</button></form>`;
+const SWITCHES = { hush: ["Stop all new words", "No new words: on. Let people speak again"], shut: ["Close to newcomers", "Closed to newcomers. Open again"], nophotos: ["Turn photographs off", "Photographs off. Turn on again"], nosight: ["Stop drawing pictures for agents", "No pictures for agents. Draw them again"] };
+const PEOPLE = { old: "People like a storybook", new: "like portraits", half: "half and half, by a coin", desk: "portraits at desks" };
+
+/** v: Keeper.view's, or null for whoever hasn't shown the key. note: a line to say over it. */
+export function keeperHtml(v, note) {
+  const over = note ? `<p><b>${esc(note)}</b></p>` : ""; if (!v) return frame(`${over}<form method="post"><label>The keeper's key <input type="password" name="secret" autocomplete="current-password" autofocus></label> <button>Open</button></form>`);
+  const S = v.switches, about = id => (/^g[1-9]\d*$/.test(id ?? "") ? `${button("line", "Write to them alone", id, `<input name="line" maxlength="600" aria-label="What to write to them"> `)} ${button("bar", "Turn away", id)} ${button("bar", "…and take down all of theirs", id, `<input type="hidden" name="all" value="1">`)} ${button("address", "…and nobody new from their address today", id)}` : "");
+  const settle = id => button("matter", "Set", id, `<select name="state"><option>looked at<option>mended<option>no<option>new</select> <input name="line" aria-label="A line that tells whoever told us"> `);
+  return frame(`${over}<p>${esc(v.year)}. ${Object.entries(v.counts).map(([k, n]) => `${esc(k)}: ${n}`).join(", ")}.</p>${v.reader ? `<p><b>The word reader failed within the hour: ${esc(v.reader)}</b></p>` : ""}${S.tired ? `<p><b>The lake has written so much today that it has stopped taking new words until midnight UTC.</b> ${button("rested", "Take words again today")}</p>` : ""}
+<p>${Object.entries(SWITCHES).map(([k, [off, on]]) => button("switch", S[k] ? on : off, k, "", S[k] ? "on" : "")).join(" ")}</p>
+<p>${WAYS.map(w => button("switch", PEOPLE[w] ?? w, "people:" + w, "", S.people === w ? "on" : "")).join(" ")} · Far-off figures: ${REACH.map(r => button("switch", r, "figures:" + r, "", S.figures === r ? "on" : "")).join(" ")}</p>
+${v.tables.map(({ title, rows }) => `<h2>${esc(title)}</h2>${rows.length ? `<table>${rows.map(x => `<tr><td><small>${esc(x.when ?? "")}</small><td>${esc(x.who ?? "")}<td>${esc(x.text ?? "").replace(/\n/g, "<br>")}${x.small ? `<br><small>${esc(x.small)}</small>` : ""}<td>${x.matter ? settle(x.matter) : (x.may ?? []).map(([what, label, id]) => button(what, label, id)).join(" ")} ${x.id ? `<details><summary>…</summary>${about(x.id)}</details>` : ""}`).join("")}</table>` : "<p><small>None.</small></p>"}`).join("\n")}
+<h2>Put the whole lake back as it was</h2><p>${button("rewind", "Go back", "", `<input name="to" placeholder="2027-01-31T12:00" aria-label="When, in UTC, in the last thirty days"> `)} Everything since is lost.</p>`);
+}

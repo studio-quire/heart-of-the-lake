@@ -1,0 +1,14 @@
+/* The page in Chinese (said.js): its own fonts, and what a reader of Chinese doesn't need twice. */
+@import url("/fonts/zh.css");
+html[lang|="zh"] { font-family: var(--face); text-autospace: normal; }
+html[lang|="zh"] [lang|="zh"] { font-family: var(--kai), "Songti TC", "Noto Serif TC", "PMingLiU", serif; }
+html[lang="zh-Hant"] { --kai: "Lake Kai", "Lake Kai Hant"; --face: "Baskervville", "Lake Kai", "Lake Kai Hant", "Songti TC", "Noto Serif TC", "PMingLiU", Georgia, serif; }
+html[lang="zh-Hans"] { --kai: "Lake Kai Hans", "Lake Kai"; --face: "Baskervville", "Lake Kai Hans", "Lake Kai", "Songti SC", "Noto Serif SC", "SimSun", Georgia, serif; }
+html[lang|="zh"] :is(.btn, .main, .tab) > .zh, html[lang|="zh"] :is(summary, h3) > [lang]:first-child, html[lang|="zh"] .said-already { display: none; }
+html[lang|="zh"] :is(em, i, .told, .lake) { font-style: normal; }
+/* a word is its character; how it's said and the English are for those who can't read it */
+html[lang|="zh"] :is(.tile, .gword) > :is(i, span) { display: none; } html[lang|="zh"] :is(.card > [lang] + p, .grow > [lang] ~ .soft:not(:has(bdi))) { display: none !important; } html[lang|="zh"] .tile b { margin-bottom: 0; } html[lang|="zh"] .poem5 .tile { padding-block: 9px; }
+html[lang|="zh"] .title h1 { letter-spacing: .12em; margin-right: -.12em; }
+html[lang|="zh"] .title p { text-wrap: balance; } html[lang|="zh"] .menu .btn { display: grid; align-items: center; }
+/* the Worker's own pages (pages.js) */
+html[lang|="zh"] :is(.sung > [lang] + span:not([lang]), .poem span, .hers + p) { display: none; }

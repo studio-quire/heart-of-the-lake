@@ -1,0 +1,91 @@
+// What's to be seen on the stage, for whoever's following the opera by ear or by reading: a print of a hand, a boat with
+// nobody in it. Written from web/opera/staging.js, so it says what the page shows; change them together.
+//   on: how it stands, for somebody who has just looked. The rest: what's seen as a line begins, by its Chinese; `#2` the second time it comes; end: after the last.
+export const SEEN = {
+  1: {
+    on: "The ring is bare, and so is the rack at the back where a sail would go. An old woman stands at the edge of the boards. Out on the water a boat's drifting in with its oar trailing.",
+    "誰在哭？": "She kneels to listen.",
+    "不是我家的。": "She comes back to the middle with a baby in her arms. Three neighbours have come to look.",
+    "這是我爹的袖子。": "One of them steps up and holds out a scrap of cloth.",
+    "這是我兒的肚兜。": "Another holds one out.",
+    "這是我捨不得的紅。": "And the third.",
+    "渡喲——！": "A voice, from across the water.",
+  },
+  2: {
+    on: "Night. The boat is only an oar, and the way the two of them sway. The old woman sits. Behind her stands a child of eight, with an oar that's taller than she is. The first patch of a sail is on the rack at the back: a pale one, with the print of a blue hand on it.",
+    "一塊，兩塊，三塊……數不完。": "She counts the patches on her coat.",
+    "到了。你回去吧。": "The old woman gets up and steps out on the far bank.",
+    "你喊我，我就應。": "She takes the child's hands.",
+    "婆婆——！": "She has walked away out of the light, and the child calls after her.",
+    "一推，一拉。#3": "The child takes the oar again, by herself, and turns the boat round.",
+  },
+  3: {
+    on: "She's sixteen, at the oar, with a scrap of her baby coat sewn at her sleeve. On the other bank there's a young man all in blue, waving. At the back there are four patches on the sail now, and the first is still the pale one with the blue hand.",
+    "渡喲——！#2": "She has rowed him over and gone back, and he's waving again.",
+    "我先來的！給塊布行不行？": "Somebody else pushes in front of him, holding out a piece of cloth.",
+    "渡喲——！#3": "And again.",
+    "你的手怎麼是藍的？": "She has come close enough to see his hands. They're blue.",
+    "別碰我的船！": "He reaches for the side of the boat.",
+    "這裏，": "It rocks. He has caught her by the sleeve, and they're both looking at where his hand is: on the old scrap, over a print of a hand.",
+  },
+  4: {
+    on: "A wedding. The bride's at the oar in red, and the bridegroom sits in the middle of the boat. Five neighbours are clapping.",
+    "一身紅，袖口青，": "She leaves the oar and shows them her sleeve. It's red, and at the cuff it's blue, where he took hold of it.",
+    "我沒有金，沒有銀，": "He stands up and holds out his hands.",
+    "左一步，右一步，": "Everybody dances: left, right, forward, back. Anybody may step up and join them.",
+    "你喊我，我就來。": "The dancing's over. The two of them stand palm to palm.",
+  },
+  5: {
+    on: "One lamp. They sit on either side of it. She's mending the sail, he's mending a shoe, and somebody small is asleep close by.",
+    "燈暗了。": "He coughs. The flame has sunk.",
+    "老了怎麼辦？": "She has turned it up again.",
+    "別吹。再坐一會兒。": "They've both put down what they were mending.",
+  },
+  6: {
+    on: "It has gone dark over the stage. She's at the oar and soaked through. The neighbours are crowded together on the bank, and out on the lake there's a boat.",
+    "孩子給我！": "She has let go of the oar and is holding up her arms.",
+    "還有一船。我去。": "He's already looking at the water.",
+    "等我！": "He runs. She runs after him, as far as the edge.",
+    "第四船——": "The boat's going out over the lake, smaller and smaller.",
+    "第四船呢？": "There's nothing on the water.",
+    "船來了。": "A boat comes in, slowly, out of the dark.",
+  },
+  7: {
+    on: "She's on her knees at a basin, washing. She's in white, and her hair's down.",
+    "只有這一塊，": "She has stopped at one piece. It's the cuff, and it's still blue, with the shape of his hand on it.",
+    "我把手放上去，": "She lays her hand on the print.",
+  },
+  8: {
+    on: "She's sewing, and doesn't look up. Her daughter's standing in front of her, dressed for the road.",
+    "剪子拿來。": "She holds out her hand.",
+    "短襖你穿，": "She's cutting up what she was married in.",
+    "我到了就喊你！": "The daughter's on the road already. She has turned round to call.",
+    "喊大聲一點。": "The mother's alone in the ring.",
+    "喊大聲一點。#2": "There's nobody to hear it.",
+  },
+  9: {
+    on: "A full boat: she's at the oar, and five passengers are crowded in round her. Behind them the sail's more than half made.",
+    "賣鹽的，給你塊圍裙。": "They come up one at a time to pay, and each time there's another patch on the sail.",
+    "左一步，右一步，": "Everybody dances: left, right, forward, back. Anybody may step up and join them.",
+    "你一個人，不悶嗎？": "The dancing's over, and one of them has stayed beside her.",
+    "你看這帆。": "She turns round to look at it.",
+  },
+  10: {
+    on: "The lamp again. There's only her beside it, and she's very old. Where a word has gone from her, an instrument plays its note.",
+    "這裏有隻手。": "She has found the print of the hand.",
+  },
+  11: {
+    on: "Winter. She's at the oar, eighty years old. On the other bank stands a woman with grey in her hair, in a red jacket with one cuff cut off.",
+    "坐穩。一推，一拉。": "The woman has got in and sat down behind her.",
+    "東家一塊布，": "The oar has stopped.",
+  },
+  12: {
+    on: "The sail stands whole at the back of the stage, every patch of it. She's walking along it with her hand on the cloth. Her daughter's beside her in red.",
+    "東家一塊布，": "She cuts, and puts a piece into each hand that's held out. Anybody may come up for one.",
+    "這一塊，我穿回來的。": "The daughter holds out hers.",
+    "這一塊，有個手印。": "There's hardly anything left on the rack but one piece.",
+    "渡喲——！": "A voice, from across the water.",
+    "來了——！": "They're all waving.",
+    end: "A boat drifts to the boards, its oar trailing. Nobody is in it.",
+  },
+};

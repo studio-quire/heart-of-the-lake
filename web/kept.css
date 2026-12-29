@@ -1,0 +1,87 @@
+/* What's kept at the lake: a hanging scroll, mounted in silk woven from the colours the people in it were wearing, on
+   the lake's dark plum lacquer. By day the scroll's ground is pale silk and the ink is brown-black; what happened at
+   dusk or at night is on indigo, in gold, as sutras were. src/pages.js writes the pages. (Claude Opus 5.6.) */
+@import url("/fonts/face.css");
+:root {
+  --lacquer: #21151d; --lacquer2: #2f1c28; --cream: #ecdfc6; --softcream: #b9a48f; --gold: #c9a063; --line: #c9a0634d; --red: #ab2a24;
+  --silk: #f3e8d0; --ink: #33241f; --soft: #7b6353; --rule: #a67f4a66; --thread: #7a5a2a12;
+  --face: "Baskervville", "Lake Kai", "Libre Baskerville", Baskerville, "Songti TC", "Noto Serif TC", "PMingLiU", Georgia, serif;
+}
+.scroll.night { --silk: #1f2443; --ink: #ecdcb2; --soft: #b7a581; --rule: #c9a06366; --thread: #ffe9b80d; }
+.scroll.winter:not(.night) { --silk: #f0ecdf; } .scroll.autumn:not(.night) { --silk: #f3e3c6; } .scroll.spring:not(.night) { --silk: #f1ead0; }
+
+* { box-sizing: border-box; }
+html { background: var(--lacquer); -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; color: var(--cream); font: 400 18px/1.6 var(--face); background: radial-gradient(120vw 70vh at 50% -10vh, #4a2734 0, #21151d00 70%), var(--lacquer); padding: clamp(14px, 4vw, 52px) max(12px, env(safe-area-inset-left)) 40px; overflow-wrap: break-word; }
+a { color: inherit; text-decoration-color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: .22em; } a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+h1, h2, p, ul, figure, blockquote { margin: 0; padding: 0; } ul { list-style: none; } cite { font-style: normal; }
+[lang|="zh"] { font-family: "Lake Kai", "Songti TC", "Noto Serif TC", "PMingLiU", serif; font-style: normal; }
+
+/* the scroll */
+.scroll { position: relative; max-width: 860px; margin: 0 auto; filter: drop-shadow(0 18px 34px #0a040880); }
+.scroll::before, .scroll::after { content: ""; display: block; position: relative; z-index: 1; border-radius: 7px; background: linear-gradient(#0004, #fff3 32%, #0000 60%, #0006), linear-gradient(90deg, #c9a063 0 9px, #5b1c1a 9px calc(100% - 9px), #c9a063 calc(100% - 9px)); }
+.scroll::before { height: 11px; margin: 0 -5px; } .scroll::after { height: 21px; margin: 0 -13px; border-radius: 9px; }
+.silk { line-height: 0; } .silk svg { width: 100%; height: clamp(64px, 14vw, 126px); display: block; } .foot-silk svg { height: clamp(40px, 8vw, 68px); }
+article { background: repeating-linear-gradient(0deg, var(--thread) 0 1px, #0000 1px 3px), repeating-linear-gradient(90deg, var(--thread) 0 1px, #0000 1px 3px), var(--silk); color: var(--ink); padding: clamp(28px, 6vw, 58px) clamp(18px, 7vw, 74px) clamp(30px, 6vw, 56px); border: solid var(--gold); border-width: 2px 0; text-align: center; }
+.called:not(.mark + *) { margin-top: 18px; } .called ~ h2 { margin-top: 22px; }
+article header { position: relative; margin-bottom: clamp(22px, 4vw, 36px); }
+.mark { font-size: clamp(46px, 9vw, 70px); line-height: 1; color: var(--red); margin-bottom: 14px; } .night .mark { color: #d8564a; }
+h1 { font-weight: 400; font-size: clamp(28px, 5.6vw, 45px); line-height: 1.18; text-wrap: balance; letter-spacing: -.005em; }
+.when { color: var(--soft); margin-top: 14px; font-size: 17px; line-height: 1.5; } .when > * + *::before { content: "·"; margin: 0 .6em; color: var(--gold); }
+figure { margin: 0 clamp(-46px, -5vw, -8px); } figure img, figure svg { display: block; width: 100%; height: auto; outline: 1px solid var(--rule); outline-offset: 7px; } figure.cloth { max-width: 520px; margin: 0 auto; } figcaption { margin-top: 17px; text-align: center; font-size: 17px; line-height: 1.3; }
+.soft { color: var(--soft); font-size: 16px; margin-top: 22px; }
+.again { margin-top: 26px; } .again a.then { display: inline-block; text-decoration: none; } .again :is(button, a.then) { font-size: 17px; color: var(--ink); border: 1px solid var(--rule); outline: 1px solid var(--rule); outline-offset: 3px; padding: 6px 20px 5px; } .again :is(button, a.then):hover { background: #a67f4a1f; border-color: var(--gold); } .again [lang] { color: var(--red); margin-right: .2em; } .night .again [lang] { color: #d8564a; }
+.sung { position: fixed; z-index: 3; left: 0; right: 0; bottom: 0; text-align: center; pointer-events: none; color: #f7ead0; font-size: 18px; line-height: 1.4; padding: 34px 16px max(18px, env(safe-area-inset-bottom)); background: linear-gradient(#150b1200, #150b12d9 45%); } .sung:empty { display: none; } .sung > * { display: block; } .sung [lang] { font-size: 25px; }
+
+.voices { margin: clamp(38px, 7vw, 62px) 0 0; display: grid; gap: clamp(38px, 7vw, 56px); }
+.voice p { text-wrap: pretty; } .voice.short p { font-size: clamp(21px, 3.7vw, 27px); line-height: 1.42; } .voice.middling p { font-size: 20px; line-height: 1.55; } .voice.long p { font-size: 18px; line-height: 1.68; text-align: start; max-width: 34em; margin: auto; }
+.voice.back p { color: var(--soft); font-size: 18px; font-style: italic; }
+.voice > footer { margin-top: 18px; display: flex; gap: 11px; align-items: center; justify-content: center; font-size: 19px; } .voice cite a { text-decoration: none; } .voice cite a:hover { text-decoration: underline; }
+.name2 { color: var(--soft); } .name2::before { content: "·"; margin-inline-end: .3em; }
+.seal { display: inline-grid; place-items: center; flex: none; width: 34px; height: 34px; background: var(--red); color: #f7e8d2; border-radius: 4px 5px 4px 6px; box-shadow: inset 0 0 0 2px var(--red), inset 0 0 0 3px #f7e8d2c9; print-color-adjust: exact; -webkit-print-color-adjust: exact; } .seal i { font-style: normal; font-size: 19px; line-height: 1; font-family: "Lake Kai", "Baskervville", serif; } .seal.n2 i { width: 1em; font-size: 13.5px; line-height: 1.04; word-break: break-all; }
+.poem { display: inline-flex; margin-top: 13px; } .poem li { min-width: 51px; padding: 0 3px; box-sizing: border-box; white-space: nowrap; text-align: center; font-size: 13px; line-height: 1.2; color: var(--soft); } .poem b { display: grid; place-items: center; width: 34px; height: 34px; margin: 0 auto 4px; font-weight: 400; font-size: 21px; line-height: 1; border-radius: 9px 3px 9px 3px; box-shadow: 0 0 0 1px #0002, 0 0 0 2px var(--silk, #0000), 0 0 0 3px var(--rule); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.there { margin-top: 36px; display: flex; flex-wrap: wrap; justify-content: center; gap: 26px 38px; } .there .poem { display: flex; }
+.lake { margin: clamp(36px, 6vw, 54px) auto 0; max-width: 31em; font-style: italic; color: var(--ink); text-wrap: pretty; } .lake + .lake { margin-top: 14px; }
+.album { margin: clamp(44px, 7vw, 66px) clamp(-46px, -5vw, -8px) 0; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; } .album figure { margin: 0; } .album figure:last-child:nth-child(odd) { grid-column: 1 / -1; width: calc(50% - 15px); justify-self: center; } .album figure:only-child { width: min(100%, 520px); }
+.blessings { margin-top: clamp(40px, 7vw, 60px); padding-top: 26px; border-top: 1px solid var(--rule); } h2 { font-weight: 400; font-size: 17px; color: var(--soft); } .blessings blockquote { margin-top: 18px; } .blessings footer { color: var(--soft); font-size: 16px; }
+.witnesses { margin-top: 30px; color: var(--soft); font-size: 17px; }
+.kept { margin-top: 40px; display: flex; flex-direction: column; align-items: center; gap: 12px; color: var(--soft); font-size: 17px; } .kept .seal { width: 46px; height: 46px; } .kept .seal i { font-size: 19px !important; }
+
+.foot { margin: 40px auto 0; font-size: 17px; color: var(--softcream); } .foot nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; } .foot .tongue { font: inherit; color: inherit; background: none; border: 0; outline: 0; box-shadow: none; padding: 5px 0; min-height: 0; cursor: pointer; } .foot .tongue:hover { color: var(--cream); text-decoration: underline; } .foot a { text-decoration: none; padding: 5px 0; } .foot a:hover { color: var(--cream); text-decoration: underline; }
+
+/* the book: thread-bound volumes, each in its people's cloth */
+.book { max-width: 1040px; margin: 0 auto; } .book header { text-align: center; margin: 14px 0 34px; } .book header p { color: var(--softcream); margin: 8px 0 22px; }
+form { display: inline-flex; border: 1px solid var(--line); outline: 1px solid var(--line); outline-offset: 3px; background: #1a1018; } input { font: inherit; color: inherit; background: none; border: 0; padding: 7px 14px; width: 190px; border-radius: 0; appearance: none; } input::placeholder { color: var(--softcream); opacity: 1; } button { font: inherit; color: var(--cream); background: none; border: 0; border-left: 1px solid var(--line); padding: 7px 18px; cursor: pointer; } button:hover { background: var(--lacquer2); }
+.book h2 { color: var(--softcream); margin: 40px 0 18px; padding-bottom: 7px; border-bottom: 1px solid var(--line); }
+.covers { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 32px 26px; } .covers a { display: block; text-decoration: none; } .covers b { font-weight: 400; display: block; line-height: 1.32; margin-top: 13px; text-wrap: balance; } .covers a:hover b { text-decoration: underline; } .covers small { font-size: 15px; line-height: 1.35; color: var(--softcream); display: block; margin-top: 3px; }
+.cover { position: relative; display: block; aspect-ratio: 3 / 4; border-radius: 2px 4px 4px 2px; overflow: hidden; box-shadow: 0 9px 18px #0a040880, 0 0 0 1px #0005; transition: transform .25s; } .covers a:hover .cover { transform: translateY(-4px); } .cover svg { width: 100%; height: 100%; display: block; }
+/* the thread down its bound edge */
+.cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #0003, #0000 4%, #fff2 5%, #0000 7%), linear-gradient(#f3e6cb, #f3e6cb) 11% 0 / 1.5px 100% no-repeat, repeating-linear-gradient(#0000 0 24.4%, #f3e6cb 24.4% 25%) 0 0 / 11% 100% no-repeat; }
+.slip { position: absolute; z-index: 1; right: 13%; top: 8%; width: 25%; min-height: 50%; padding: 12px 0; writing-mode: vertical-rl; display: flex; align-items: center; justify-content: center; background: #f4ead4; color: #33241f; font-size: 23px; letter-spacing: .16em; box-shadow: 0 0 0 1px #0003, inset 0 0 0 3px #f4ead4, inset 0 0 0 4px #a67f4a88; }
+.none { text-align: center; color: var(--softcream); padding: 40px 0; } .turn { margin-top: 44px; display: flex; justify-content: center; gap: 30px; }
+.scroll.one { max-width: 640px; } .scroll.one + .book { margin-top: 50px; } .one header { margin: 0; } .one .voice { margin-top: 26px; }
+
+/* the stone, and plain pages */
+.stone, .about, .plain { max-width: 660px; margin: 0 auto; } .stone { text-align: center; font-size: clamp(19px, 3vw, 23px); line-height: 1.55; color: #f3ede0; position: relative; padding: 84px clamp(22px, 8vw, 78px) 60px; text-shadow: 0 -1px 0 #0007, 0 1px 0 #fff1; filter: drop-shadow(0 18px 26px #0a040880); }
+.stone::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(112deg, #ffffff1c, #0000 22%), linear-gradient(200deg, #0000 62%, #0003), linear-gradient(174deg, #747069, #56524f 55%, #403c3e); clip-path: polygon(3% 34px, 9% 17px, 21% 9px, 38% 12px, 52% 2px, 71% 0, 84% 15px, 95% 21px, 98.5% 47px, 99% 22%, 97.6% 41%, 99.4% 63%, 98.4% 82%, 100% 95%, 97% 100%, 62% 99.4%, 31% 100%, 2.4% 99.5%, 0 96%, 1.3% 77%, .3% 58%, 1.8% 39%, .6% 19%); }
+.stone h1 { font-size: 21px; opacity: .8; margin-bottom: 26px; } .stone p + p, .stone ul { margin-top: 1.25em; } .stone ul + p { margin-top: 1.25em; } .seventeen { display: flex; flex-wrap: wrap; justify-content: center; gap: .1em 1.05em; font-variant-caps: all-small-caps; letter-spacing: .07em; font-size: 1.12em; }
+.stone aside { margin: 46px auto 0; background: #efe2c6; color: #33241f; text-shadow: none; padding: 24px 22px 26px; box-shadow: 0 5px 14px #0005; transform: rotate(-.5deg); } .stone aside h2 { color: #7b6353; } .hers { font-size: clamp(25px, 5vw, 33px); line-height: 1.5; margin-top: 8px; } .stone aside p + p { margin-top: 8px; } .stone .soft { color: #7b6353; margin-top: 14px !important; }
+.links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 26px; font-size: 18px; margin-top: 34px !important; }
+.about h1 { margin: 20px 0 24px; } .about h2 { font-size: 21px; color: var(--gold); margin: 34px 0 8px; } .about p + p { margin-top: 12px; }
+.plain pre { white-space: pre-wrap; font: inherit; margin: 0; overflow-wrap: anywhere; }
+
+@media (min-width: 700px) { .voices.pair { grid-template-columns: 1fr 1fr; gap: 0; } .pair .voice { padding: 6px 30px; display: flex; flex-direction: column; align-items: center; } .pair .voice p { margin: auto 0; } .pair .voice + .voice { border-left: 1px solid var(--rule); } .pair .voice.short p { font-size: 23px; } }
+@media (max-width: 560px) { .album { grid-template-columns: 1fr; } .album figure:last-child:nth-child(odd) { width: 100%; } }
+@media (max-width: 480px) { body { font-size: 17px; padding-inline: 10px; } .scroll::after { margin: 0 -7px; } .when > span { display: block; } .when > *::before { display: none; } .covers { grid-template-columns: 1fr 1fr; gap: 26px 18px; } .poem li { min-width: 49px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* on paper: the scroll alone, always on pale silk */
+@media print { .again, .sung { display: none; }
+  @page { margin: 14mm; }
+  :root, .scroll.night { --silk: #fff; --ink: #2b1d18; --soft: #6b5546; --rule: #a67f4a88; --thread: #0000; }
+  html, body { background: #fff; padding: 0; color: #2b1d18; font-size: 12pt; } .scroll { max-width: none; filter: none; } .scroll::before, .scroll::after, .foot, figcaption { display: none; }
+  .silk svg { height: 16mm; } article { padding: 8mm 10mm; } figure { margin: 0; } figure img { max-height: 105mm; object-fit: contain; outline: 0; } .mark, .night .mark { color: var(--red); }
+  .album figure img { max-height: 62mm; } .voice, .blessings blockquote, figure, .there > div { break-inside: avoid; } a { text-decoration: none; }
+  .kept::after { content: "your-lake.example"; }
+}

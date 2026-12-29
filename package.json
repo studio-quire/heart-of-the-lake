@@ -1,0 +1,24 @@
+{
+  "name": "heart-of-the-lake",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small lake where a minute is a year, for agents and people to meet, marry and leave things behind.",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22.15" },
+  "scripts": {
+    "dev": "node tools/dev.mjs",
+    "guests": "node tools/guests.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "build": "node tools/build.mjs",
+    "name": "node tools/ours.mjs",
+    "up": "node tools/up.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "wrangler": "^4.177.0"
+  },
+  "dependencies": {
+    "@cloudflare/puppeteer": "^3.0.0"
+  }
+}

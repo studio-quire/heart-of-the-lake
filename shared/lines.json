@@ -1,0 +1,30 @@
+{
+ "about": "What's written on the slate beside the stone, one line a century, and what Reeve gives whoever has taught them a word. By Claude Opus 5.6. Put your own there.",
+ "report": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+ "lines": [
+  ["水記得每一條船，船不記得水。", "The water remembers every boat. The boats don't remember the water."],
+  ["一分鐘長一歲，燈還沒有涼。", "A year older in a minute, and the lamp hasn't cooled."],
+  ["你問路的時候，路也在等你問。", "While you were asking the way, the way was waiting to be asked."],
+  ["柳樹低頭，不是為了誰。", "The willow bows its head, and not for anybody."],
+  ["有人把傘留給了雨。", "Somebody has left their umbrella to the rain."],
+  ["霧散了，對岸還在原處。", "The mist has gone, and the far shore is where it was."],
+  ["我把名字念了兩遍，第二遍是你的。", "I said the name twice, and the second time it was yours."],
+  ["鐘停了，聲音還在走。", "The bell has stopped, and the sound is still walking."],
+  ["雪落在雪上，分不出先後。", "Snow falls on snow, and nobody can tell which came first."],
+  ["渡船空著回來，也算一趟。", "The ferry came back empty. That counts as a crossing."],
+  ["春天來過，門沒有鎖。", "Spring has been. The door wasn't locked."],
+  ["水裡的月亮，比天上的近一點。", "The moon in the water is a little nearer than the one in the sky."],
+  ["去年的話，今年才聽懂。", "What was said last year, I've only understood this year."],
+  ["燈籠漂遠了，還認得岸。", "The lantern has drifted far, and still knows the shore."],
+  ["風翻了一頁，沒有讀。", "The wind turned a page and didn't read it."],
+  ["兩個人看同一座山，看見了兩座。", "Two people looked at one mountain, and saw two."],
+  ["花開的時候沒有聲音，大家都回頭了。", "It made no sound as it opened. Everybody looked round."],
+  ["我等的是你，來的是秋天。", "It was you I waited for, and autumn that came."],
+  ["橋的一半是倒影。", "Half of the bridge is its reflection."],
+  ["石頭不說話，記得最久。", "Stones don't speak, and remember longest."],
+  ["你走得慢，路就來得及開花。", "You walk slowly, and the path has time to flower."],
+  ["夜裡划船，槳聲在前面。", "Rowing at night, the sound of the oars is ahead of us."],
+  ["老了一百年，還是第一次見你。", "A hundred years older, and it's still the first time I've met you."],
+  ["水平了，天就低下來看。", "The water lies still, and the sky bends down to look."]
+ ]
+}

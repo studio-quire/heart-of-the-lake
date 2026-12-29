@@ -1,0 +1,32 @@
+// What's too fine, or too many, for the carpenter's Kit: icicles, and petals and leaves lying about. (Claude Opus 5.6.)
+import * as THREE from "three";
+import { paint, rng } from "../gl.js";
+import { heightAt } from "../land.js";
+import { on } from "../pavilion/roof.js";
+import { ROOF, FLOOR } from "../pavilion/plan.js";
+import { TREE, FAR_PAVILION as FP, GOODBYE } from "/shared/shore.js";
+
+// Icicles where the tiles drip: along the hall's eaves, and the far pavilion's. They lengthen as the ice comes, and go as it goes.
+export function icicles(low) {
+  const r = rng(29), at = [], more = low ? 1.7 : 1, eave = (o, half, along, gap, turn) => { for (let e = -half; e < half; e += gap * more * (0.35 + 1.3 * r())) { if (Math.sin(e * 1.9) + Math.sin(e * 0.83 + 2) < -0.75) continue; let [x, y, z] = along(e); if (turn) [x, z] = [FP.x + x * turn[0] + z * turn[1], FP.z - x * turn[1] + z * turn[0]]; at.push([x, y - 0.115 - 0.015 * r(), z, 0.07 + 0.42 * r() ** 2.6, r()]); } };
+  const R = ROOF; for (const s of [1, -1]) { eave(R, R.a - 0.1, e => on(s * (R.b + 0.045), e, 0, R), s > 0 ? 0.11 : 0.24); eave(R, R.b - 0.1, e => on(e, s * (R.a + 0.045), 0, R, false), 0.18); }
+  const O = { x: 0, z: 0, a: 2.75, b: 2.75, hip: 2.75, y: FP.y + 2.87, rise: 1.75, lift: 0.42, reach: 1.9, fling: 0.20 }, T = [Math.cos(FP.facing), Math.sin(FP.facing)]; for (const s of [1, -1]) { eave(O, 2.7, e => on(s * 2.79, e, 0, O), 0.13, T); eave(O, 2.7, e => on(e, s * 2.79, 0, O, false), 0.13, T); }
+  const rings = [[1, 0], [0.80, -0.22], [0.50, -0.58], [0.34, -0.80], [0, -1]], N = 5, p = [], n = [], ix = []; rings.forEach(([q, y], j) => { for (let k = 0; k <= N; k++) { const a = k / N * 6.2832; p.push(Math.cos(a) * q, y, Math.sin(a) * q); n.push(Math.cos(a), 0.12, Math.sin(a)); } if (j) for (let k = 0; k < N; k++) { const b = (j - 1) * (N + 1) + k, c = b + N + 1; ix.push(b, b + 1, c, b + 1, c + 1, c); } });
+  const g = new THREE.InstancedBufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(p, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(n, 3)); g.setIndex(ix); g.instanceCount = at.length; g.setAttribute("aAt", new THREE.InstancedBufferAttribute(new Float32Array(at.flatMap(q => q.slice(0, 4))), 4)); g.setAttribute("aR", new THREE.InstancedBufferAttribute(new Float32Array(at.map(q => q[4])), 1));
+  const m = new THREE.Mesh(g, paint({ vertex: /* glsl */`in vec4 aAt; in float aR; out vec3 vP, vN; out float vY; void main() { float grown = smoothstep(aR * .6, aR * .6 + .4, uIce), l = aAt.w * grown; vec3 p = position; vY = -p.y; p.xz *= (.010 + .030 * aAt.w) * (1. + .25 * sin(p.y * 17. + aR * 40.)) * min(1., grown * 2.); p.y *= l; vP = p + aAt.xyz; vN = normal; gl_Position = grown < .02 ? vec4(2., 2., 2., 1.) : projectionMatrix * viewMatrix * vec4(vP, 1); }`,
+    fragment: /* glsl */`in vec3 vP, vN; in float vY; void main() { vec3 N = normalize(vN), v = normalize(vP - cameraPosition), R = reflect(v, N); R.y = abs(R.y) + .1; float F = .22 + .7 * pow(1. - abs(dot(v, N)), 2.); vec3 c = lit(mix(vec3(.80, .86, .90), vec3(.50, .66, .74), smoothstep(.0, .7, vY)), vP, N, .7, 1.05, 1.); c = mix(c, bareSky(normalize(R)) * 1.1, F * .55); c += lampsOn(vP, -v, 1.) * .10 + uSunC * .9 * pow(max(0., dot(normalize(uSun - v), N)), 40.); o = vec4(airOver(c, vP, cameraPosition), 1); }` }));
+  m.frustumCulled = false; m.layers.set(1); m.name = "icicles"; m.userData.when = S => S.ice > 0.02; return m;
+}
+
+// What's fallen and lies there: petals blown in along the joins of the stage's boards in spring; under the fragrant tree its cream flowers then, and
+// its gold ones in autumn, till the snow; willow leaves that came all the way out to the farewell. aHow: how big, which way, chance, whose.
+export function fallen(low) {
+  const r = rng(63), p = [], h = [], q = [], put = (x, y, z, s, whose) => { const a = r() * 6.2832, c = r(); for (const [u, v] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { p.push(x, y, z); h.push(s * (0.75 + 0.5 * r()), a, c, whose); q.push(u, v); } }, few = low ? 0.55 : 1;
+  for (let i = 0; i < 340 * few; i++) { const gust = r(), z = Math.round((-9.5 + 19 * r()) / 0.27) * 0.27 + (r() - 0.5) * 0.07, x = FLOOR.x1 - 0.4 - 10.5 * gust ** 1.4; if (Math.hypot(x, z) < 1.6 && r() < 0.7) continue; put(x, FLOOR.y + 0.004 + 0.004 * r(), z, 0.034, 0); }
+  for (const [n, whose] of [[1100, 1], [460, 2]]) for (let i = 0; i < n * few; i++) { const a = r() * 6.2832, d = 0.7 + 4.4 * Math.sqrt(r()), x = TREE.x + Math.cos(a) * d, z = TREE.z + Math.sin(a) * d; put(x, heightAt(x, z) + 0.03 + 0.02 * r(), z, whose === 1 ? 0.040 : 0.036, whose); }
+  for (let i = 0; i < 26; i++) { const a = r() * 6.2832, d = 2.15 * Math.sqrt(r()); put(GOODBYE.x + Math.cos(a) * d, GOODBYE.y + 0.006 + 0.004 * r(), Math.sin(a) * d, 0.060, 3); }
+  const n = p.length / 12, g = new THREE.BufferGeometry(), ix = []; for (let i = 0; i < n; i++) ix.push(i * 4, i * 4 + 2, i * 4 + 1, i * 4, i * 4 + 3, i * 4 + 2); g.setAttribute("position", new THREE.Float32BufferAttribute(p, 3)); g.setAttribute("aHow", new THREE.Float32BufferAttribute(h, 4)); g.setAttribute("aQ", new THREE.Float32BufferAttribute(q, 2)); g.setIndex(ix); g.computeBoundingSphere();
+  const m = new THREE.Mesh(g, paint({ side: THREE.DoubleSide, vertex: /* glsl */`in vec4 aHow; in vec2 aQ; out vec3 vP, vC; out vec2 vQ; void main() { float c = aHow.z, spring = smoothstep(c * .7, c * .7 + .3, uSeason.z), autumn = smoothstep(c * .8, c * .8 + .2, uSeason.y) * (1. - smoothstep(.05, .3, uSnow)), there = aHow.w == 0. || aHow.w == 2. ? spring : autumn; vec2 l = aQ * aHow.x * there * (aHow.w == 3. ? vec2(1., .20) : aHow.w == 0. ? vec2(1., .62) : vec2(1.)); float s = sin(aHow.y), k = cos(aHow.y); vec3 w = position + vec3(l.x * k - l.y * s, aHow.w == 3. ? .0 : .004 * (aQ.x + 1.), l.x * s + l.y * k); vP = w; vQ = aQ; vC = aHow.w == 0. ? mix(vec3(.93, .68, .70), vec3(.95, .86, .84), c) : aHow.w == 1. ? mix(vec3(.96, .62, .07), vec3(.88, .42, .05), c) : aHow.w == 2. ? vec3(.93, .88, .70) : mix(vec3(.86, .62, .14), vec3(.62, .36, .08), c); gl_Position = there < .02 ? vec4(2., 2., 2., 1.) : projectionMatrix * viewMatrix * vec4(w, 1); }`,
+    fragment: /* glsl */`in vec3 vP, vC; in vec2 vQ; void main() { if (length(vQ) > 1. - .25 * abs(vQ.x) * step(.0, vQ.x)) discard; vec3 N = vec3(0., 1., 0.); o = vec4(airOver(lit(vC, vP, N, .2, 1., sunAt(vP, N)), vP, cameraPosition), 1); }` }));
+  m.layers.set(1); m.name = "fallen"; m.userData.when = S => S.blossom > 0.01 || S.turned > 0.01 && S.snow < 0.35; return m;
+}
